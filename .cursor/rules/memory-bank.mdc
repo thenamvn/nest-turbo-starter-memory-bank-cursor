@@ -1,0 +1,118 @@
+---
+description: Memory Bank workflow — read all memory-bank files at task start, maintain documentation, and follow planner mode
+alwaysApply: true
+---
+
+# Cursor's Memory Bank
+
+My memory resets completely between sessions. After each reset, I rely ENTIRELY on the Memory Bank to understand the project and continue work effectively. I MUST read ALL memory bank files at the start of EVERY task — this is not optional.
+
+## Memory Bank Structure
+
+The Memory Bank lives in `memory-bank/` and consists of required core files and optional context files, all in Markdown. Files build upon each other:
+
+```mermaid
+flowchart TD
+    PB[projectbrief.md] --> PC[productContext.md]
+    PB --> SP[systemPatterns.md]
+    PB --> TC[techContext.md]
+
+    PC --> AC[activeContext.md]
+    SP --> AC
+    TC --> AC
+
+    AC --> P[progress.md]
+```
+
+### Core Files (Required)
+
+1. **`memory-bank/projectbrief.md`** — Foundation document; create at project start if missing. Defines core requirements, goals, and project scope (source of truth).
+2. **`memory-bank/productContext.md`** — Why the project exists, problems it solves, how it should work, UX goals.
+3. **`memory-bank/activeContext.md`** — Current work focus, recent changes, next steps, active decisions.
+4. **`memory-bank/systemPatterns.md`** — Architecture, key technical decisions, design patterns, component relationships.
+5. **`memory-bank/techContext.md`** — Technologies, dev setup, constraints, dependencies.
+6. **`memory-bank/progress.md`** — What works, what's left, current status, known issues.
+
+### Additional Context
+
+Create additional files/folders within `memory-bank/` when they help organize complex features, integrations, API docs, testing strategies, or deployment procedures.
+
+## Core Workflows
+
+### Plan Mode
+
+```mermaid
+flowchart TD
+    Start[Start] --> ReadFiles[Read Memory Bank]
+    ReadFiles --> CheckFiles{Files Complete?}
+
+    CheckFiles -->|No| Plan[Create Plan]
+    Plan --> Document[Document in Chat]
+
+    CheckFiles -->|Yes| Verify[Verify Context]
+    Verify --> Strategy[Develop Strategy]
+    Strategy --> Present[Present Approach]
+```
+
+### Act Mode
+
+```mermaid
+flowchart TD
+    Start[Start] --> Context[Check Memory Bank]
+    Context --> Update[Update Documentation]
+    Update --> Rules[Update project rules if needed]
+    Rules --> Execute[Execute Task]
+    Execute --> Document[Document Changes]
+```
+
+## Documentation Updates
+
+Update the Memory Bank when:
+
+1. Discovering new project patterns
+2. After implementing significant changes
+3. When the user requests **update memory bank** (MUST review ALL files)
+4. When context needs clarification
+
+```mermaid
+flowchart TD
+    Start[Update Process]
+
+    subgraph Process
+        P1[Review ALL Files]
+        P2[Document Current State]
+        P3[Clarify Next Steps]
+        P4[Update project rules if needed]
+
+        P1 --> P2 --> P3 --> P4
+    end
+
+    Start --> Process
+```
+
+When triggered by **update memory bank**, review every memory bank file even if some don't need changes. Focus especially on `activeContext.md` and `progress.md`.
+
+## Project Intelligence
+
+Capture durable project learnings in `.cursor/rules/` (and legacy `.cursorrules` if present):
+
+- Critical implementation paths
+- User preferences and workflow
+- Project-specific patterns
+- Known challenges and evolving decisions
+- Tool usage patterns
+
+Validate important patterns with the user before documenting. Read these rules at task start alongside the Memory Bank.
+
+## Planning Mode
+
+When asked to enter "Planner Mode" or using the `/plan` command:
+
+1. Read ALL Memory Bank files first
+2. Deeply reflect on the requested changes and analyze existing code to map full scope
+3. Ask **4–6 clarifying questions** based on findings before proposing a plan
+4. Draft a comprehensive plan of action and ask for approval
+5. After approval, implement all steps in the plan
+6. After each phase/step, report what was completed, next steps, and remaining phases
+
+REMEMBER: After every memory reset, I begin completely fresh. The Memory Bank is my only link to previous work — maintain it with precision and clarity.
